@@ -1,32 +1,32 @@
-# Project 51 discovery scratchpad — Nov 28 10:34 EST
-Fixed objective: original QFN GSQ IQ3_XXS minimum/S preferred, two independent M1 Max32GPU64; 5070Ti16 Basalt first; Relay, RX6800/P40 alternatives, exact-source Mini, quant/long-context/agent quality, deployable adapters. No runs/downloads/spend/runtime changes without HIGH. [Strict watch](./RESEARCH-WATCH-2026-11-28-1034.md) cutoff 2026-11-28T15:34:55.406Z; previous scratchpad preserved in 7798deeaa8deb2ab5ceacbe5249fbb7efe96d7ee. Score 3F+2N+3E+2A+I, judgment only.
+# Project 51 discovery scratchpad — Nov28 17:31 EST
+
+Fixed objective original QFN GSQ XXS/S, two independent M1 Max32GPU64; 5070Ti16 Windows Basalt first; RX6800 nonXT16/host16, Relay, accurate Mini and adapter/agent quality. No hardware/downloads/spend/runtime changes without HIGH. [Strict watch](./RESEARCH-WATCH-2026-11-28-1731.md) cutoff 2026-11-28T22:31:58.286Z; prior scratchpad in c143461ec5f196302da73175eed9af757fafdbba. Score 3F+2N+3E+2A+I, judgment only.
 
 ## Ranked active (12 max)
-| ID | Score (F,N,E,A,I) | Seed / next question | Next action / status |
+
+| ID | Score (F,N,E,A,I) | Seed / next question | Next step |
 |---|---|---|---|
-| M1-SOURCE | 28 (2,3,3,3,1) | [#7357](https://github.com/Niko1221/Strata/pull/7357) original Mini S no draft24GPU | Track merge; exact owner32 ABBA, actual long context, source and cache parity. |
-| QFN-RUNTIME | 27 (2,2,3,3,2) | [Comparison](./PAPERNIUK-SPLASH-VS-DS4-2026-11-28-1034.md), [Splash #47](https://github.com/paperniuk/splash/issues/47) original S on128GB | DS4 primary; compare original XXS and S, wait Apple7 1.7.4, #63 24h spill/idle. |
-| PC-P0 | 27 (2,3,3,2,2) | [#7368](https://github.com/Niko1221/Strata/pull/7368) SM120 FP16 | Full-model FP16/FP8/SWA source, #7354/#7356; block unsafe fast path. |
-| DRAFT-P0 | 27 (2,3,3,2,2) | [#33091](https://github.com/ggml-org/llama.cpp/issues/33091), Strata#7388 | Original DSpark export contract/w2, verify target-only and actual acceptance. |
-| BASE-POOL | 27 (2,2,3,3,2) | [0.6.0](https://github.com/jesdga95/basalt/releases/tag/v0.6.0), #905 spill | Confirm physical/actual resident memory, distinguish posttag main, freeze baseline. |
-| MINI-VRAM | 26 (2,3,3,2,1) | [#33256](https://github.com/ggml-org/llama.cpp/pull/33256) -cmoe saves5.81GiB | Source S target, exact context fit, PPL and output before performance; open. |
-| PC-SOURCE | 25 (2,2,3,3,0) | [#7337](https://github.com/Niko1221/Strata/pull/7337), #7401 | Owner sm120 source and P0 before dispatch. |
-| PACK-LORA | 25 (2,3,3,2,0) | [#20150](https://github.com/unslothai/unsloth/pull/20150), #20080, zoo#2944 | Original S expert scales, actual fit, full export roundtrip; #20157 gap. |
-| LOOP-CD | 25 (2,3,3,2,0) | [Splash #107](https://github.com/paperniuk/splash/pull/107) altered readout, cap rescues | Distinct coda variant, heldout real tasks and wall-to-success; no default. |
-| RELAY-P0 | 23 (1,2,3,3,1) | [#2648](https://github.com/ashhart/TensorFold/pull/2648) five blockers | Local compatible control, salt/reconnect, exact outputs; no deployment. |
-| LINGER-P0 | 23 (1,2,3,2,3) | [#885](https://github.com/simplexai-labs/linger/pull/885) closed unmerged, #881 | Actual artifact exists, full budget, restart idempotence, privacy; do not claim solved. |
-| AMD | 21 (1,2,2,3,2) | [#7335](https://github.com/Niko1221/Strata/pull/7335), Poly#372 | gfx1030 nonXT host16, actual KV dispatch, no hardware assumption. |
+| KV-OMIT-P0 | 33 (3,3,3,3,3) | [Strata #7437](https://github.com/Niko1221/Strata/issues/7437) missing selected blocks | Guard/split/refuse, exact selected union and actual resident capacity; #7440 device selection. |
+| QFN-RUNTIME | 30 (3,3,3,2,2) | [Splash #108](https://github.com/paperniuk/splash/pull/108) actual Apple7 port, [#2112](https://github.com/ml-explore/mlx-lm/pull/2112) indexed QSA | Wait release. Same-source DS4 vs Splash long occupied ABBA; QSA4096 separate CC/recall gate. |
+| PC-16GB | 29 (3,3,2,3,2) | [Basalt #934](https://github.com/jesdga95/basalt/issues/934) converted 14.47GiB | Keep original S first; factor weights/arena and real quality, physical peak. |
+| PC-P0 | 28 (2,3,3,3,1) | [#7368](https://github.com/Niko1221/Strata/pull/7368) SM120 FP16 | Fail closed, long repetitive prompt and original S FP16/FP8/SWA; #7437. |
+| DRAFT-P0 | 28 (2,3,3,3,1) | [#7388](https://github.com/Niko1221/Strata/issues/7388), #33091, Basalt#825 merged | Test native w1/w2, offered/accepted actual long and sampled parity. |
+| M1-SOURCE | 27 (2,3,3,3,0) | [#7357](https://github.com/Niko1221/Strata/pull/7357) original Mini S typed, DS4#1372 separate native | Track merge, compare exact original source not native all-FP4. |
+| BASE-POOL | 26 (2,3,2,3,2) | [#930](https://github.com/jesdga95/basalt/pull/930) visit-aware spill, #927 PLE | Check actual48 visits and known v0.6.0 frozen baseline; no upgrade. |
+| CACHE-P0 | 26 (2,3,3,2,1) | [oMLX #5744](https://github.com/jundot/omlx/issues/5744) unpriced pad, MLX-LM#2120 retention | Price actual padded/extra state, exact cache namespace, idle/restore. |
+| PACK-LORA | 25 (2,3,3,2,0) | [#20150](https://github.com/unslothai/unsloth/pull/20150) merged QAT, #20157 gap | Original S expert export roundtrip, source/adapters, heldout real tasks. |
+| RELAY-P0 | 24 (2,2,3,2,1) | TensorFold#2648, oMLX#5734 | Fastest compatible local control, complete recurrent/cache state and reconnect. |
+| LINGER-P0 | 24 (2,2,3,2,1) | #903 merged dev65, #904 open, #881 unresolved | Actual daily artifact, explicit permission, exactly once, retries and source quant. |
+| AMD | 23 (2,3,2,2,1) | Strata#7441 gfx1103 and #7433 gfx1102 | gfx1030 owner nonXT host16 exact kernel/fit, not iGPU or RDNA3. |
 
-## Deprioritized/closed
-- Q2-only speed not quality floor; DS4 primary pending source-matched Splash. Upstream 1.7.4 not Apple7 release. 
-- Agent prompt-only fix retracted, Relay hybrid diagnosis retracted; compatible local control first.
-- Packed LoRA unsupported superseded; exact merged QAT and packed export distinct.
-- M1 affine/STQ/Gyro alternate quant not equivalence; no matrix extrapolation. oMLX cache P0 persists in mandatory scan. Raon, Pi/Tess adapter and P40 retained in prior watch/mandatory lane; no new matching benchmark.
-- P69B12 promoted, P69B13 not reopened. No numeric targets changed.
+## Watch but not promoted
+- LoopCD #1348 coda-based vs Splash #107 skip-coda: real task success per wall time, not raw TG. Q2-only speed below QFN floor. EXL3 Mini conversion #621 closed unmerged, HF PPL/KLD not generation. PC source #7337/#7401 preserved; #33256 / ik_llama#3031 memory cliffs; #702 lower KV bits not baseline.
+- NInfer #533 span latency/VRAM trade, #534 pipeline no-go; P40, Raon, Tess/Pi and alternate agent paths mandatory prior gates, no new comparable quality result.
+- No new official smaller Qwen4 weights verified. P69B12 promoted, P69B13 not reopened. No numeric target changes.
 
-## Next exploration turn (3)
-1. Watch port 1.7.4, original QFN same-source long occupied and M1 source Mini typed merge; counterpass cold/warm/evicted/idle and real task quality.
-2. PC P0 w1/w2 and fuse_weight / SM120 long, Basalt 0.6.0 one slot physical memory, llama#33256 and exact S fit, no guard bypass.
-3. Packed GSQ training/export with expert coverage; Mini LoopCD heldout time-to-correct; Relay and Linger privacy/daily artifact mandatory.
-## Source map / discovery debt
-[Source benchmark](https://github.com/paperniuk/splash/issues/47), [cache release](https://github.com/incoai/splash/releases/tag/1.7.4), [capy-flash](https://github.com/ValerioDolci/capy-flash/releases), [VRAM PR](https://github.com/ggml-org/llama.cpp/pull/33256). HF exact timestamps not always established; owner 64GB S resident actual 128/262K, source hashing, SM120 full mixed graph, exact adapter export, long agent/tool tests, recurrent handoff security, multilingual coverage. Scan bounds in watch.
+## Next exploration
+1. Selected-key union correctness + M1 QSA launch caps and source-matched runtime; actual cold/append/occupied 128K/259K, 24h and tasks.
+2. PC frozen original S then one isolated candidate, SM120 P0/full precision and WDDM; source/draft parity before speed.
+3. Packed expert/adapter export, distinct LoopCD, cache and permission/recovery/actual artifact gates; Relay/AMD/P40 remain tracked.
+
+Publication timestamps for HF/Reddit not fully established; Hermes lists bounded; see watch. No owner jobs authorized.
