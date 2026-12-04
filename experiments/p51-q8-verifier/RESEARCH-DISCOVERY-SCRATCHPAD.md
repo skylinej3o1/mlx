@@ -1,20 +1,19 @@
-# Project 51 discovery scratchpad — Nov29 18:35 EST
+# Project 51 discovery scratchpad — Dec03 19:52 EST
 
-Original QFN GSQ XXS/S; 2 independent M1 Max32GPU64; owner Basalt original Mini S first; RX6800 nonXT16/host16. No jobs/runtime/spend without HIGH. [Strict watch](./RESEARCH-WATCH-2026-11-29-1835.md) · [Quality/admission gates](./INKLING-DRAFT-QUALITY-PREFILL-INTEGRITY-2026-11-29-1835.md). Window 2026-11-29T15:53:32.315Z → 2026-11-29T23:35:15.039Z. Score 3F+2N+3E+2A+I, judgment only.
+Original QFN GSQ XXS/S, independent M1 Max32GPU64×2; Windows5070Ti16/265F/64 DDR5-4800; RX6800 nonXT16/host16. [Strict watch](./RESEARCH-WATCH-2026-12-03-1952.md) · [Focused source/relay/skills gates](./SOURCE-MINI-QWEN4-RELAY-SKILLS-2026-12-03-1952.md). Window 2026-11-29T23:35:15.039Z → 2026-12-04T00:52:21.852Z. Score 3F+2N+3E+2A+I (judgment only).
 
-| ID | Score (F,N,E,A,I) | Seed / next question | Next step |
+| ID | Score (F,N,E,A,I) | Seed | Next gate |
 |---|---|---|---|
-| PREFILL-KV-P0 | 33 (3,3,3,3,3) | Strata #7526/#7437/#7462 | Cold segmented vs whole, matched tiers, union and nonfinite fail closed. |
-| MINI-QUALITY | 33 (3,3,3,3,3) | Basalt #1010 / current-day 5080 guide | Frozen S then separate native; real heldout task/time, sampled no draft/draft. |
-| PC-ADMIT-P0 | 32 (3,3,3,3,2) | Basalt #1003/#943/#996 | Loan recall, measured RAM/VRAM, actual long serve vs bench, pool default. |
-| DRAFT-P0 | 32 (3,3,3,3,2) | #7527/#7463/#5776/#1355 | Loaded hashes and actual offers/acceptances, schemas, stop/readback. |
-| M1-MINI | 29 (3,3,2,3,2) | paperniuk #103/#108, #7528 M3, #5610 | Exact source stage checks, distinct models/generation, no multiply. |
-| QFN-RUNTIME | 29 (3,3,2,3,2) | Splash #895/#897, DS4 stable, mlx-serve #1397 | Owner source actual occupied, KV and PLE evidence, QSA4096 separate. |
-| RDNA2 | 29 (3,3,2,3,2) | Strata #7519 dual gfx1030, #7462 | Owner nonXT/host16 fit, warm/cold, W8A8 lossy gates. |
-| LONG-INPUT | 29 (3,3,2,3,2) | RLM / #5773/#67166 | External corpus exact recall and actual context/checked admission. |
-| SKILL-DISTILL | 29 (3,3,2,3,2) | SkillOpt #500–503, OMP #16507, Meta² | Object/score schema, actual injection, frozen student, validated hash. |
-| PACK-LORA | 29 (3,3,2,3,2) | Unsloth #20313/#20314/#20332 | Roundtrip trained weights, masks, same-batch logps, prior T4 limited. |
-| CACHE-RELAY | 28 (3,3,2,2,3) | #4450/#897/#5615, Sushi #171/#173 | Complete compatible state and actual backing; safe resume exact. |
-| HARNESS-P0 | 28 (3,3,2,2,3) | Linger #912/#914, Hermes #147839, OpenCode #67166 | Permission/workspace scope, exact artifact, recover actual turn. |
+| MINI-S-SOURCE | 33 (3,3,3,3,3) | Basalt #799 merged; Poly.8 direct GSQ | Explicit 3072 experts vs attention/head conversion, 32K owner fit/logits/heldout, no draft. |
+| PC-PREFILL | 32 (3,3,3,3,2) | #943 #1003 status, #1208 #1186 #1248 | WDDM budget, 1-slot pool, HTTP vs bench, actual cold/cached. |
+| P0-QUALITY | 33 (3,3,3,3,3) | #1010 #7526 #415 #7462 | Model identity, width/tier parity, finite actual stops, heldout task. |
+| M1-KERNEL | 32 (3,3,3,3,2) | #1363 Apple7, Paperniuk #102/#113, DS4 #1377 | Same-source kernels, 128/259K real occupancy, no multiply or lower quant. |
+| QWEN4 | 29 (3,3,2,3,2) | Transformers #51678 / llama #33626 / vLLM #71659 | Official weights+model card+license, no rumored specs as facts. |
+| RELAY | 32 (3,3,3,3,2) | mlx-serve #1314 merged, TF #2648 open | HTTP identical pack/state manifest, corruption refusal, exact replay. |
+| LONG-INPUT | 29 (3,3,2,3,2) | #364 actual1M ramp, Pi #12803 | Separate approximate ZHA vs external corpus map and actual logical window. |
+| SKILL-DISTILL | 29 (3,3,2,3,2) | skill-distill #2, SkillOpt #512/510/506 | Teacher bounded traces + raw refs, frozen local student, validated holdout. |
+| PACK-LORA | 28 (3,3,2,3,1) | Paperniuk #111, Unsloth #20313/14 | Zero/real adapter, original base and merged hash/logits, no training yet. |
+| RDNA2/P40 | 28 (3,3,2,3,1) | #7731 #7759, Poly.9 | NonXT host16 fit, no V100/T10 proxy, no source downgrade. |
+| HARNESS | 29 (3,3,2,3,2) | Pi compaction, OMP preserveData, Hermes skill namespaces, Linger | Single writer, context measured per model, exact effect ledger, locked skills. |
 
-Watch: Basalt #982 EXL3 QFN, #675 lossy KV slower, #1011 LoopCD, #7337 source PP, #7368 SM120, NInfer WDDM, Betelgeuse oracle/McNiiby quant, capy dual GPU, TFQ5, AMD nasone RDNA3/4 not owner, P40/Maya experimental. No official small Qwen4 verified. No target/pin/promote changes; P69B12 promoted/B13 not reopened. Earlier scratchpad recoverable from parent.
+Keep historical targets and P69B12→B13 HIGH-only status; no owner runs, pin/CI/hardware/spend/download/schedule. 43 repos, 172+57 streams, 45 still saturated; bounded search. Previous scratch snapshot in parent commit.
