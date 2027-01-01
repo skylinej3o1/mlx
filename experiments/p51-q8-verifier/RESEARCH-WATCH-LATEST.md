@@ -1,30 +1,17 @@
-# Project 51 / RELAY — Dec 31 2026 15:18 EST
+# Project 51 / RELAY — Dec 31 2026 21:31 EST
 
-Window 10:09–20:18 UTC. [Previous watch](./RESEARCH-WATCH-2026-12-31-0509.md) · [RELAY plan](./RESEARCH-WATCH-2026-12-26-1930.md)
+Window Dec 31 20:18 UTC–Jan 1 02:31 UTC. [Previous watch](./RESEARCH-WATCH-2026-12-31-1518.md) · [RELAY plan](./RESEARCH-WATCH-2026-12-26-1930.md)
 
-## Nano on the RTX 5070 Ti
+## Apple7 community evidence
+[Dec 31 Splash community report](https://www.reddit.com/r/MacLocalLLM/comments/1yy8kjo/splashm1_updates_on_m1_max_64_gb/) on 24-core M1 Max 64GB: QFN IQ3_XXS 370 PP/38 TG configured262K; Qwen4 Q4_K_M 850/85 configured1M; Nano Q4_K_XL 495/48 configured721K. Actual occupied lengths, draft settings and repetitions unspecified. Author suggests 32-core +10%; illustrative 53 Nano/94 Qwen TG, not measured. No new IQ3_S occupied512K validation. [MIST v0.6.0 author post](https://www.reddit.com/r/MacLocalLLM/comments/1yyak9a/mist_v060_for_apple_silicon_m5_metal_4_nax/) corroborates previous ledger, native MXFP4 32-core M1 Max median34.2 peak38.1 TG, 35.1 at32K; different precision and workload from Splash.
+[Sushi #1712](https://github.com/beamivalice/sushi/pull/1712) removes 32 redundant GDP history copies/token (~13MB combined reads/writes); M2 Ultra 192GB 8K serial 13.931→13.976ms/forward (noise), exact state/history and greedy outputs with/without MTP, 262 tests passed 4 skipped. No measured M1 gain.
+[Splash #1678](https://github.com/incoai/splash/pull/1678) proposed 30s memory regrowth hysteresis after costly host shrink; negative control reproduced, CPU suites pass, no real-model Metal run. [#1676](https://github.com/incoai/splash/pull/1676) proposed shared-Mac guide for existing expert-memory, gpu-share, cache_salt, verify-rows controls; M3 Air24GB evidence not M1. [#1675](https://github.com/incoai/splash/pull/1675) proposed preservation of discovered tool declarations across Responses compaction; streamed/nonstreamed regression HTTP400 before fix, 37 focused tests pass, full native check blocked. Add compaction/resume tool identity and authorization tests to Collective.
 
-[Detailed NimbleChonk benchmark](https://github.com/hamb1y/nimblechonk/blob/main/BENCHMARKS.md) resolves the AVX-512 question. The i7-14700, 64 GB DDR5, 16 GB 5070 Ti and Linux 6.18 test used Nano Base with native MXFP4 experts. Default settings use mixed projection precision per the [README](https://github.com/hamb1y/nimblechonk). AVX2 ran within about 2% of AVX-VNNI. Core Ultra 7 265F, DDR5-4800 and Windows/WSL remain unverified. These are upstream reports, not owner runs.
+## GPU and agent reliability
+[Strata #12932](https://github.com/Niko1221/Strata/pull/12932) proposed rolling token 5-gram monitor catches CJK and shuffled reasoning loops around1024 tokens rather than cap; opt-in recovery, structured output fixtures negative controls, no general false-positive guarantee. Test Chinese/Korean reasoning, legitimate repeated code and bounded retries. [#12936](https://github.com/Niko1221/Strata/pull/12936) dual3090 Nano Ultra configured512K peer-pool regression: 10K/90K PP 6560/6172→3477/3580, proposed fix 6677/6087–6358; code TG216.66→177.26→200–201, RAM tier confound. Not owner hardware. [#12929](https://github.com/Niko1221/Strata/pull/12929) opt-in extra3GiB pinned RAM mirror RTX4070Ti Super16GB Qwen4 reduces exchanges44%, no-draft ABBA TG80.08→85.45, PP flat; Ada-only, no Blackwell claim. [#12937](https://github.com/Niko1221/Strata/pull/12937) older Nov2 QFN Q2_0 3080 20GB OCuLink report 110.5 prose/166 code/203.9 rewrite TG, modified model and routing, not quality floor or current owner result. [llama.cpp #36461](https://github.com/ggml-org/llama.cpp/pull/36461) packed Vulkan FP16 accumulators Windows Renoir Qwen2.5 1.5B Q4_K_M PP206→283, TG flat; Navi21 compiled only, RX6800 gain unverified.
 
-| Uncached code tokens | Input tok/s | Derived prompt seconds | First 256 output tok/s | Repeat tok/s |
-|---:|---:|---:|---:|---:|
-| 7,340 | 1,858 | 3.95 | 112.3 | 120.0 |
-| 29,743 | 3,183 | 9.34 | 90.0 | 110.5 |
-| 109,193 | 3,406 | 32.06 | 74.2 | 92.0 |
+## Model quality
+[Independent Nano API eval](https://github.com/ErwanLorteau/mistral-5-nano-benchmarks/blob/main/README.md) older release-window evidence: low/high/max mean five tests 88.5/91.5/93.1, mean output3031/6922/13593; max vs high ~1.96x output for +1.6 points, no agent benchmark or local quant comparison. Prefer task success per wall-clock and adaptive effort over raw TG. [Dec29 secondary OpenEvals summary](https://aifirstlook.com/mistral-5-nano/) Nano UD-Q4_K_XL max75.95 vs best Glimmer75.9 and Qwen4 66.35 on two agent tests; GSQ high effort not matched. No verified new Qwen4 27B/Air/Flash weights in scoped web search.
 
-Separate short warm code trials achieved 174.9–178.1 tok/s. Short uncached prompts took about three seconds. One warm text run slowed for unknown reasons. The authors attribute lower decode after long inputs to KV competing with expert residency. Do not apply the Ryzen Heretic 213.4 peak to this workload.
-
-## Apple Silicon
-
-- [MIST 0.6.0 ledger](https://github.com/haseebeqx/mist/blob/main/BENCHMARKS.md) on a matching 32-core M1 Max 64 GB using official Nano MXFP4/BF16, F32 KV, MTP-3 and SAM, 82.6% expert residency. Three repetitions, 1,024 new input and 64 output tokens. At 8K, 16K and 32K respectively, input/output tok/s were 305.1/34.8, 348.5/29.7 and 388.2/35.1. Incremental probes differ from whole cold prompts.
-- [Paperniuk review of open PR 224](https://github.com/paperniuk/splash/pull/224#issuecomment-8249549116) reports the opt-in Nano ANE mixer refuses the recommended ISTA IQ3_XXS mixed Q/K/V formats. GPU-only remains the baseline. UD-Q4_K_XL needed a higher wired limit in the earlier 781 tok/s test. Reviewer requested fallback and separate verification changes. No new verified IQ3_S prefill or occupied 512K result found.
-- [Inkling PR 227](https://github.com/paperniuk/splash/pull/227) opt-in CPU AMX attention on a 24-core GPU M1 Max with Q4_K_M, DFlash2 and INT8 KV cut 120K wall time from 347.77 to 318.83 seconds. Output digests matched, logits differed. Retest on 32 cores.
-- [Sushi 1711](https://github.com/beamivalice/sushi/pull/1711) M2 Ultra Nano MXFP4 serial decode gained 1.54%, eight-row verify time fell 7.5%. No M1 figure. [Splash 1672](https://github.com/incoai/splash/pull/1672) highlights a missing draft mask after offline rebuild. Include mask presence in install checks.
-
-## RELAY decision
-
-Benchmark RTX-only first for long code jobs. At 109,193 tokens the RTX reference spends only 3.45 seconds generating 256 tokens after ingest. A sequential transfer must recover its cost through faster decode or freeing the RTX for parallel work. Compare single-request latency and aggregate completed tasks separately. Retain matched llama.cpp CUDA → Metal R0/R1 with identical GGUF, token IDs, KV positions and recurrent state, speculation off. Compare replay, local restore and migration. Do not assume NimbleChonk state can be imported into MIST or Splash.
-
-[OXIL 108](https://github.com/zach0028/oxil/pull/108) proposes Qwen4 recurrent, convolution, token history and attention restoration, tested without a Mac. Mistral 5 is explicitly unsupported. [Strata 12837](https://github.com/Niko1221/Strata/pull/12837) suggests injecting a partial expert reset failure before accepting handoff. [llama.cpp 36440](https://github.com/ggml-org/llama.cpp/pull/36440) proposes wider quantized dense Metal prefill tiles. No measured Nano M1 speedup inferred.
-
-Scoped GitHub and web sweep. No confirmed new Qwen4 27B, Air or Flash weights found. No runtime, configuration or automation changes.
+## Priorities
+P0 same-GGUF RELAY R0/R1, RTX-only NimbleChonk baseline, tool compaction and loop recovery negative controls. P1 compare Nano IQ3_S vs Q4_K_XL on owner 32-core M1 at occupied8/64/128/256/512K, report memory pressure, cold vs cached PP, TG, quality and completion latency. No new owner tests, code/config/automation changes, dedicated safety/career sweep or exhaustive model search. PR search covered newly created items, not all updated older PRs.
